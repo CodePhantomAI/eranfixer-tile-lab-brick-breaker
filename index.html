@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מעבדת האריחים · Tile Lab | Eran Fixer</title>
+<meta name="description" content="An original brick breaker: Fixer&#x27;s paddle smashes colorful tile boards. Capsules give a wide paddle, three balls or slow motion. 4 boards.">
+<meta name="author" content="Eran Fixer · ערן פיקסר">
+<link rel="canonical" href="https://eranfixer.co.il/games/bricks/">
+<meta name="theme-color" content="#0f2340">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Tile Lab", "alternateName": "מעבדת האריחים", "genre": "brick breaker", "gamePlatform": "Web browser", "applicationCategory": "Game", "url": "https://eranfixer.co.il/games/bricks/", "codeRepository": "https://github.com/CodePhantomAI/eranfixer-tile-lab-brick-breaker", "isAccessibleForFree": true, "inLanguage": "he", "author": {"@type": "Person", "name": "Eran Fixer", "alternateName": "ערן פיקסר", "url": "https://eran-fixer.com/", "sameAs": ["https://eranfixer.co.il/", "https://eranfixer.com/", "https://github.com/CodePhantomAI"]}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Rubik+Pixels&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f2340;--bg2:#0a1830;--deep:#071226;--ink:#fff3e0;--mut:#c9d3e6;--red:#e8472e;--aqua:#48d6c8;--gold:#ffd24a;--card:#16305a;--line:rgba(255,243,224,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--aqua)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:var(--gold);color:#111;padding:8px 14px;border-radius:8px;z-index:9}
+.skip:focus{top:8px}
+header{position:sticky;top:0;z-index:5;background:var(--red);color:var(--ink)}
+.bar{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none;font-family:"Rubik Pixels",Rubik,sans-serif;font-size:26px;line-height:1}
+.logo canvas{width:34px;height:34px;image-rendering:pixelated}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+nav a,.chip{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;border:2px solid rgba(255,243,224,.5);background:transparent;min-height:40px;display:inline-flex;align-items:center;font-size:15px}
+nav a:hover,.chip:hover{background:rgba(255,255,255,.15)}
+nav a[aria-current=page]{background:var(--ink);color:var(--red);border-color:var(--ink)}
+main{min-height:70vh}
+[data-view]{display:none}
+[data-view].on{display:block}
+.hero{background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:6px solid var(--red)}
+.hero-in{max-width:1240px;margin:0 auto;padding:28px 16px 22px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center}
+.hero h1{font-family:"Rubik Pixels",Rubik,sans-serif;font-weight:400;font-size:clamp(40px,7vw,72px);line-height:1.02;margin:0 0 10px;color:var(--ink)}
+.hero p{font-size:18px;color:var(--mut);margin:0 0 18px;max-width:34em}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:12px;border:0;background:var(--red);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 5px 0 #9e2a17}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9e2a17}
+.btn.alt{background:var(--aqua);color:#08263a;box-shadow:0 5px 0 #1f8f86}
+#hero{width:100%;aspect-ratio:2/1;image-rendering:pixelated;border-radius:14px;border:4px solid var(--ink);background:var(--deep);display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:30px 16px}
+h2{font-family:"Rubik Pixels",Rubik,sans-serif;font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 20px}
+.games{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.game{background:var(--card);border:3px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.game:hover,.game:focus-visible{transform:translateY(-4px);border-color:var(--ink)}
+.game canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;display:block;background:var(--deep)}
+.game div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.game h3{margin:0;font-size:21px}
+.game p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.game .meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--gold);margin-top:6px}
+.how{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:26px}
+.how div{border-top:4px solid var(--aqua);padding-top:10px}
+.how b{display:block;font-size:17px}
+.how span{color:var(--mut);font-size:15px}
+/* game view */
+.stage{max-width:1000px;margin:0 auto;padding:16px}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.top h2{font-size:clamp(26px,4vw,36px);margin:0;flex:1}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.hud span{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:4px 12px;font-size:15px}
+.hud b{color:var(--gold);font-variant-numeric:tabular-nums}
+.screen{position:relative;margin:0 auto;border:4px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--deep);touch-action:none}
+#cv{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;background:rgba(7,18,38,.78)}
+.ov[hidden]{display:none}
+.ov h3{margin:0;font-family:"Rubik Pixels",Rubik,sans-serif;font-weight:400;font-size:clamp(26px,5vw,40px);line-height:1.1}
+.ov p{margin:0;max-width:30em;color:var(--mut)}
+.pad{display:flex;justify-content:center;gap:12px;margin-top:14px;flex-wrap:wrap;user-select:none;-webkit-user-select:none}
+.pad button{min-width:74px;min-height:64px;border-radius:16px;border:3px solid var(--ink);background:var(--card);color:var(--ink);font-size:24px;font-weight:700;touch-action:none}
+.pad button.big{min-width:150px;background:var(--red)}
+.pad.pad-fight .grid,.pad.pad-shoot .grid{grid-template-columns:repeat(3,60px);grid-template-rows:repeat(2,56px)}
+.pad.pad-fight .grid button,.pad.pad-shoot .grid button{min-width:60px;min-height:56px}
+.pad.pad-shoot button.big{min-width:100px}
+.pad.pad-fight .col button{min-width:100px;min-height:56px}
+.pad button.alt{background:var(--aqua);color:#08263a}
+.pad .col{display:flex;flex-direction:column;gap:8px}
+.pad .col button{min-width:130px;min-height:60px}
+.new{display:inline-block;font-size:12px;line-height:1.4;background:var(--gold);color:#111;border-radius:6px;padding:0 6px;vertical-align:middle;margin-inline-start:4px}
+.pad button.on{background:var(--ink);color:var(--bg)}
+.pad .grid{display:grid;grid-template-columns:repeat(3,74px);grid-template-rows:repeat(2,64px);gap:8px}
+.pad .grid button:nth-child(1){grid-column:2}
+.pad .grid button:nth-child(2){grid-column:1;grid-row:2}
+.pad .grid button:nth-child(3){grid-column:2;grid-row:2}
+.pad .grid button:nth-child(4){grid-column:3;grid-row:2}
+.keys{color:var(--mut);font-size:14px;text-align:center;margin:10px 0 0}
+/* clicker */
+.clk{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.clk .big-btn{width:100%;aspect-ratio:1;max-width:340px;margin:0 auto;display:block;border:0;background:none;padding:0;touch-action:manipulation}
+.clk .big-btn canvas{width:100%;height:100%;image-rendering:pixelated}
+.shop{display:grid;gap:10px}
+.shop button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:start;min-height:56px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.shop button:disabled{opacity:.45;cursor:not-allowed}
+.shop small{color:var(--mut);display:block}
+.shop b{color:var(--gold);white-space:nowrap}
+.count{font-family:"Rubik Pixels",Rubik,sans-serif;font-size:clamp(34px,6vw,54px);line-height:1;text-align:center;margin:0}
+.rate{text-align:center;color:var(--mut);margin:6px 0 14px}
+/* pages */
+.page{max-width:760px}
+.page h2{margin-bottom:14px}
+.page h3{margin:22px 0 6px;font-size:19px}
+.page p,.page li{color:var(--mut)}
+footer{background:var(--deep);border-top:6px solid var(--red);margin-top:30px}
+footer .bar{justify-content:space-between;color:var(--mut);font-size:14px;padding:18px 16px}
+footer nav a{border-color:var(--line);font-size:14px;min-height:36px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}.clk{grid-template-columns:1fr}.logo{font-size:22px}nav{margin-inline-start:0}}
+/* mobile play */
+.pad .pl,.pad .pr{display:flex;gap:10px;align-items:center}
+.pad .pl:empty,.pad .pr:empty{display:none}
+.screen,.pad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (pointer:coarse),(max-width:760px){
+ body.play{overscroll-behavior:none}
+ body.play header{position:static}
+ body.play header nav a{display:none}
+ body.play header nav{width:auto;margin-inline-start:auto;overflow:visible}
+ body.play header .bar{flex-wrap:nowrap;padding:6px 12px}
+ body.play .logo{font-size:20px}
+ body.play footer{display:none}
+ body.play .stage{padding:8px 8px 4px}
+ body.play .top{margin-bottom:6px;gap:6px}
+ body.play .top h2{font-size:22px}
+ body.play .top .chip{min-height:38px;padding:6px 10px;font-size:14px}
+ body.play .hud{gap:4px;margin-bottom:6px}
+ body.play .hud span{font-size:13px;padding:2px 8px}
+ body.play .pad{margin-top:10px;gap:14px}
+ body.play .keys{font-size:13px;margin-top:8px}
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:1000px){
+ body.play header,body.play footer{display:none}
+ body.play .stage{position:relative;max-width:none;padding:6px 10px}
+ body.play .keys{display:none}
+ body.play .pad{position:absolute;left:10px;right:10px;bottom:10px;margin:0;justify-content:space-between;flex-wrap:nowrap;pointer-events:none}
+ body.play .pad>div{pointer-events:auto}
+ body.play .pad .pr{margin-left:auto}
+ body.play .top{margin-bottom:4px}
+ body.play .top h2{font-size:18px}
+ body.play .top .chip{min-height:32px;padding:4px 10px;font-size:13px}
+ body.play .hud{margin-bottom:4px}
+}
+@media (max-width:760px){
+ header{position:static}
+ header .bar{gap:8px;padding:8px 12px}
+ header nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-inline-start:0;scrollbar-width:none;padding-bottom:2px}
+ header nav::-webkit-scrollbar{display:none}
+ header nav a,header nav .chip{flex:none}
+ .ov{overflow:auto;justify-content:safe center;gap:8px;padding:12px}
+ .ov h3{font-size:24px}
+ .ov p{font-size:14px;line-height:1.45}
+ .ov .btn{min-height:44px;padding:8px 18px}
+ .top h2{font-size:24px}
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:1000px){
+ .ov{overflow:auto;justify-content:safe center;gap:6px;padding:10px}
+ .ov h3{font-size:22px}
+ .ov p{font-size:13px;line-height:1.4}
+ .ov .btn{min-height:40px;padding:6px 16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <a class="logo" href="https://eranfixer.co.il/" aria-label="המשחקייה של ערן פיקסר"><canvas id="logoCv" width="16" height="16" aria-hidden="true"></canvas><span>המשחקייה</span></a>
+  <nav aria-label="תפריט">
+   <a href="https://eranfixer.co.il/games/">כל המשחקים</a>
+   <a href="https://github.com/CodePhantomAI/eranfixer-tile-lab-brick-breaker">הקוד ב-GitHub</a>
+   <button class="chip" id="snd" type="button" aria-pressed="true">צליל: פועל</button>
+  </nav>
+ </div>
+</header>
+<main id="main" tabindex="-1">
+ <section data-view="game">
+  <div class="stage">
+   <div class="top">
+    <h2 id="gTitle">משחק</h2>
+    <button class="chip" id="pauseBtn" type="button" style="border-color:var(--line)">הפסקה</button>
+    <a class="chip" href="https://eranfixer.co.il/games/" style="border-color:var(--line)">חזרה למשחקייה</a>
+   </div>
+   <div class="hud" id="hud" aria-live="off"></div>
+   <div class="screen" id="screen">
+    <canvas id="cv" width="256" height="192" aria-describedby="gKeys"></canvas>
+    <div class="ov" id="ov" role="dialog" aria-live="polite" aria-labelledby="ovT">
+     <h3 id="ovT"></h3><p id="ovP"></p><button class="btn" id="ovB" type="button"></button>
+    </div>
+   </div>
+   <div class="pad" id="pad"></div>
+   <p class="keys" id="gKeys"></p>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="bar">
+  <span>מעבדת האריחים · משחק מקורי של ערן פיקסר, נבנה בעזרת AI (Claude) · Original game by Eran Fixer, built with AI (Claude)</span>
+  <nav aria-label="קישורים בתחתית"><a href="https://eranfixer.co.il/">המשחקייה</a><a href="https://eran-fixer.com/">eran-fixer.com</a><a href="https://eranfixer.com/">LAYERLOOP</a></nav>
+ </div>
+</footer>
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('arc.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('arc.'+k,JSON.stringify(v))}catch(e){}}};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sndOn=store.get('snd',true),actx=null;
+function beep(f,d=.08,t='square',v=.04,slide=0){if(!sndOn)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime;o.type=t;o.frequency.setValueAtTime(f,n);if(slide)o.frequency.exponentialRampToValueAtTime(slide,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(actx.destination);o.start(n);o.stop(n+d+.02)}catch(e){}}
+const sndBtn=$('#snd');
+function drawSnd(){sndBtn.textContent='צליל: '+(sndOn?'פועל':'כבוי');sndBtn.setAttribute('aria-pressed',String(sndOn))}
+sndBtn.addEventListener('click',()=>{sndOn=!sndOn;store.set('snd',sndOn);drawSnd();beep(660,.06)});
+drawSnd();
+
+/* ---------- sprites ---------- */
+function spr(rows,pal){const w=Math.max(...rows.map(r=>r.length)),h=rows.length,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');rows.forEach((r,y)=>{for(let i=0;i<r.length;i++){const p=pal[r[i]];if(p){x.fillStyle=p;x.fillRect(i,y,1,1)}}});return c}
+function flip(c){const f=document.createElement('canvas');f.width=c.width;f.height=c.height;const x=f.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(c,0,0);return f}
+const C={cream:'#fff3e0',red:'#e8472e',dred:'#9e2a17',aqua:'#48d6c8',gold:'#ffd24a',deep:'#071226',ink:'#1a1020'};
+const jPal={c:C.cream,s:'#f3d9bd',k:C.ink,m:C.red,h:'#ffffff'};
+const JELLY=[[
+"................",
+"......cccc......",
+"....cccccccc....",
+"...chhcccccccc..",
+"..chhccccccccc..",
+"..ccccccccccccc.",
+"..cccckcccckccc.",
+"..cccckcccckccc.",
+"..ccccccmmcccccc",
+"...ccccccccccc..",
+"...sscssscsscs..",
+"....c..c..c..c..",
+"...c..c...c..c..",
+"...c...c..c...c.",
+"....c..c...c..c.",
+"....c...c..c....",
+],[
+"................",
+"................",
+"......cccc......",
+"....cccccccc....",
+"...chhcccccccc..",
+"..chhccccccccc..",
+"..cccckcccckccc.",
+"..cccckcccckccc.",
+"..ccccccmmcccccc",
+"...ccccccccccc..",
+"...sscssscsscs..",
+"...c..c..c..c...",
+"....c..c..c..c..",
+"....c..c...c..c.",
+"...c...c..c..c..",
+"...c..c...c.....",
+]].map(r=>spr(r,jPal));
+const JELLYF=JELLY.map(flip);
+const CRAB=[[
+"..r..........r..",
+".rr..........rr.",
+".r.r........r.r.",
+"..rr..rrrr..rr..",
+"....rrrrrrrr....",
+"...rrkwrrwkrr...",
+"..rrrrrrrrrrrr..",
+".rrrrrrrrrrrrrr.",
+"..r.rrrrrrrr.r..",
+".r..r......r..r.",
+"r..r........r..r",
+],[
+"...r........r...",
+"..rr........rr..",
+"..r.r......r.r..",
+"...rr.rrrr.rr...",
+"....rrrrrrrr....",
+"...rrkwrrwkrr...",
+"..rrrrrrrrrrrr..",
+".rrrrrrrrrrrrrr.",
+"..r.rrrrrrrr.r..",
+"..r.r......r.r..",
+".r..r......r..r.",
+]].map(r=>spr(r,{r:'#ff7a4d',k:C.ink,w:'#fff'}));
+const PEARL=spr([
+"..yyyy..",
+".ywyyyy.",
+"ywyyyyyy",
+"yyyyyyyy",
+"yyyyyyyo",
+"yyyyyyoo",
+".yyyyoo.",
+"..oooo..",
+],{y:'#f6f0ff',w:'#ffffff',o:'#c9b8f0'});
+const CHEST=spr([
+"................",
+"...gggggggggg...",
+"..gbbbbbbbbbbg..",
+".gbbbbbbbbbbbbg.",
+".gggggggggggggg.",
+".gbbbbbyybbbbbg.",
+".gbbbbbyybbbbbg.",
+".gbbbbbbbbbbbbg.",
+".gggggggggggggg.",
+],{g:C.gold,b:'#8a4b2a',y:'#fff3a0'});
+const CAT=spr([
+".o........o.",
+".oo......oo.",
+".oooooooooo.",
+"oooooooooooo",
+"ooykoooookyo",
+"ooykoooookyo",
+"oooooppooooo",
+"woooooooooow",
+".ooowwwwooo.",
+"..oooooooo..",
+"...oooooo...",
+],{o:'#ff9a3c',y:C.gold,k:C.ink,p:'#ff6f91',w:'#fff'});
+const CATS=spr([
+".o........o.",
+".oo......oo.",
+".oooooooooo.",
+"oooooooooooo",
+"ookkookkooko",
+"oooooooooooo",
+"ooooowwooooo",
+"woooooooooow",
+".oooooooooo.",
+"..oooooooo..",
+"...oooooo...",
+],{o:'#7aa6ff',k:C.ink,w:'#fff'});
+
+/* logo */
+{const x=$('#logoCv').getContext('2d');x.fillStyle=C.red;x.fillRect(0,0,16,16);x.drawImage(JELLY[0],0,0)}
+
+/* ---------- input ---------- */
+const K={L:0,R:0,U:0,D:0,A:0,B:0},P={L:0,R:0,U:0,D:0,A:0,B:0};
+const KM={ArrowLeft:'L',KeyA:'L',ArrowRight:'R',KeyD:'R',ArrowUp:'U',KeyW:'U',ArrowDown:'D',KeyS:'D',Space:'A',KeyZ:'A',KeyX:'AB',KeyC:'B'};
+const hit=k=>K[k]&&!P[k];
+let cur=null;
+addEventListener('keydown',e=>{
+ if(!cur)return;
+ const ovOpen=!ov.hidden;
+ if(ovOpen&&(e.code==='Space'||e.code==='Enter')){if(document.activeElement!==ovB){e.preventDefault();ovB.click()}return}
+ if(e.code==='KeyP'||e.code==='Escape'){e.preventDefault();togglePause();return}
+ const k=KM[e.code];if(k){e.preventDefault();for(const c of k)K[c]=1}
+});
+addEventListener('keyup',e=>{const k=KM[e.code];if(k)for(const c of k)K[c]=0});
+addEventListener('blur',()=>{for(const k in K)K[k]=0});
+
+/* ---------- shell ---------- */
+const cv=$('#cv'),ctx=cv.getContext('2d'),ov=$('#ov'),ovT=$('#ovT'),ovP=$('#ovP'),ovB=$('#ovB'),hud=$('#hud'),pad=$('#pad'),screenEl=$('#screen');
+ctx.imageSmoothingEnabled=false;
+function overlay(t,p,b,fn){ovT.textContent=t;ovP.textContent=p;ovB.textContent=b;ovB.onclick=()=>{ov.hidden=true;beep(520,.06);fn()};ov.hidden=false;cur&&(cur.state='menu');setTimeout(()=>{if(!ov.hidden)ovB.focus({preventScroll:true})},30)}
+function play(){ov.hidden=true;if(cur)cur.state='play';cv.focus({preventScroll:true})}
+function togglePause(){if(!cur)return;if(cur.state==='play')overlay('הפסקה','המשחק מחכה לכם.','להמשיך',play)}
+$('#pauseBtn').addEventListener('click',togglePause);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur&&cur.state==='play')togglePause()});
+cv.tabIndex=0;
+function best(id,s){const b=store.get('best.'+id,0);if(s>b){store.set('best.'+id,s);return s}return b}
+let lastHud='';
+function setHud(items){const s=items.map(([a,b])=>'<span>'+a+' <b>'+b+'</b></span>').join('');if(s!==lastHud){hud.innerHTML=s;lastHud=s}}
+const LANDQ='(orientation:landscape) and (max-height:560px) and (max-width:1000px)';
+function fit(){if(!cur)return;const W=cur.W,H=cur.H,land=matchMedia(LANDQ).matches,st=screenEl.parentElement;
+ const hd=document.querySelector('header'),hh=hd&&getComputedStyle(hd).display!=='none'?hd.offsetHeight:0,
+  tp=(document.querySelector('.stage .top')||{}).offsetHeight||0,hu=hud.offsetHeight||0,pl=pad.querySelector('.pl'),pr=pad.querySelector('.pr'),
+  side=Math.max(pl&&pl.offsetWidth||0,pr&&pr.offsetWidth||0),sw=st.clientWidth||innerWidth;
+ const top0=screenEl.getBoundingClientRect().top+(scrollY||0),below=land?12:(pad.offsetHeight||0)+(parseFloat(getComputedStyle(pad).marginTop)||0)+14;
+ const avW=land?sw-2*side-28:Math.min(sw-16,960),avH=innerHeight-top0-below;void hh;void tp;void hu;
+ const w=Math.max(160,Math.min(avW,avH*W/H));screenEl.style.width=w+'px';screenEl.style.height=(w*H/W)+'px'}
+addEventListener('resize',fit);
+function buildPad(kind,label){
+ const B=(k,t,a,c)=>'<button data-k="'+k+'"'+(c?' class="'+c+'"':'')+' aria-label="'+a+'">'+t+'</button>';
+ const ar=B('L','◀','שמאלה')+B('R','▶','ימינה'),grid=(u,d,dt)=>'<div class="grid">'+B('U','▲',u)+B('L','◀','שמאלה')+B('D',dt||'▼',d)+B('R','▶','ימינה')+'</div>';
+ const L={jump:[ar,B('A','קפיצה','קפיצה','big')],
+  dpad:[grid('למעלה','למטה'),''],
+  lr:[B('L','◀','שמאלה'),B('R','▶','ימינה')],
+  one:['',B('A',label||'להניח',label||'להניח שכבה','big')],
+  shoot:[grid('קדימה או למעלה','אחורה או למטה'),B('A',label||'ירייה',label||'ירייה','big')],
+  fight:[grid('קפיצה','מגן','מגן'),'<div class="col">'+B('A','אגרוף','אגרוף','big')+B('B','בעיטה','בעיטה','big alt')+'</div>'],
+  lrfire:[ar,B('A',label||'ירייה',label||'ירייה','big')],
+  run:[B('D','▼','התכופפות'),B('A','קפיצה','קפיצה','big')]}[kind];
+ pad.innerHTML='<div class="pl">'+L[0]+'</div><div class="pr">'+L[1]+'</div>';pad.dir='ltr';pad.className='pad pad-'+kind;
+ pad.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;
+  const on=e=>{e.preventDefault();K[k]=1;b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}};
+  const off=()=>{K[k]=0;b.classList.remove('on')};
+  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);
+  b.addEventListener('click',e=>e.preventDefault());b.addEventListener('contextmenu',e=>e.preventDefault());b.tabIndex=-1});
+}
+
+/* ======================================================
+   NEW GAMES (Dec 2026) — all original characters and names
+   ====================================================== */
+const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const boxHit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+function gameOver(g,msg){const b=best(g.id,g.score);overlay('נגמר המשחק',msg+' השיא שלכם: '+b+'.','לשחק שוב',()=>g.newGame())}
+function line(x,x0,y0,x1,y1,c){x.fillStyle=c;const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)));for(let i=0;i<=n;i++){x.fillRect(Math.round(x0+(x1-x0)*i/n),Math.round(y0+(y1-y0)*i/n),1,1)}}
+function txt(x,s,px,py,size,col,al){x.font=(size||10)+'px Rubik,sans-serif';x.textAlign=al||'center';x.fillStyle='rgba(7,18,38,.8)';x.fillText(s,px+1,py+1);x.fillStyle=col||C.cream;x.fillText(s,px,py)}
+
+const BLV=[[
+"....1111....",
+"..11111111..",
+".1122112211.",
+".1111111111.",
+".1111111111.",
+"..3.3..3.3..",
+"..3.3..3.3..",
+".3..3..3..3."],[
+"GGGGGGGGGGGG",
+"111111111111",
+"222222222222",
+"333333333333",
+"444444444444",
+"555555555555",
+"G..G..G..G.G"],[
+"..11....11..",
+".1111..1111.",
+"111111111111",
+"11111GG11111",
+".1111111111.",
+"..11111111..",
+"....1111....",
+".....11....."],[
+"5.5.5.5.5.5.",
+".4.4.4.4.4.4",
+"3G3G3G3G3G3G",
+".2.2.2.2.2.2",
+"1.1.1.1.1.1.",
+"GGGG....GGGG"]];
+const BCOL={1:C.red,2:C.gold,3:C.aqua,4:'#ff8fb1',5:'#7aa6ff',G:'#e9e6ee'};
+const brk={id:'bricks',title:'מעבדת האריחים',W:192,H:240,pad:'lrfire',padLabel:'שיגור',
+ keys:'חיצים ימינה ושמאלה מזיזים את המחבט של פיקסר, ורווח משגר את הכדור. בטלפון גוררים אצבע על המסך ונוגעים כדי לשגר. אריחים כסופים צריכים שתי פגיעות. תופסים את הכמוסות שנופלות.',
+ newGame(){this.lvl=0;this.lives=3;this.score=0;this.load();overlay('מעבדת האריחים','שוברים את כל האריחים בלוח. השלב הראשון מוכר לכם...','להתחיל',play)},
+ load(){this.br=[];BLV[this.lvl%BLV.length].forEach((r,y)=>r.split('').forEach((c,i)=>{if(c!=='.')this.br.push({x:i*16,y:30+y*9,w:16,h:8,c,hp:c==='G'?2:1})}));
+  this.pad={x:96,w:34,wide:0};this.spd=135+Math.min(this.lvl,6)*10;this.slow=0;this.balls=[{x:96,y:220,vx:0,vy:0,stuck:1}];this.caps=[];this.drag=null;this.t=0},
+ launch(b){b.stuck=0;const a=rnd(-.5,.5);b.vx=Math.sin(a)*this.spd;b.vy=-Math.cos(a)*this.spd;beep(660,.06)},
+ update(dt){this.t+=dt;const pd=this.pad,W=this.W,H=this.H;if(pd.wide>0)pd.wide-=dt;if(this.slow>0)this.slow-=dt;pd.w=pd.wide>0?52:34;
+  const dir=(K.R?1:0)-(K.L?1:0);pd.x+=dir*180*dt;if(this.drag!=null)pd.x+=clamp(this.drag-pd.x,-260*dt,260*dt);pd.x=clamp(pd.x,pd.w/2,W-pd.w/2);
+  const fire=hit('A')||this.tap;this.tap=false;
+  for(const b of this.balls){if(b.stuck){b.x=pd.x;b.y=221;if(fire)this.launch(b);continue}
+   const f=this.slow>0?.7:1,n=3;for(let s=0;s<n;s++){const ox=b.x,oy=b.y;b.x+=b.vx*f*dt/n;b.y+=b.vy*f*dt/n;
+    if(b.x<2){b.x=2;b.vx=Math.abs(b.vx);beep(300,.02)}if(b.x>W-2){b.x=W-2;b.vx=-Math.abs(b.vx);beep(300,.02)}if(b.y<22){b.y=22;b.vy=Math.abs(b.vy);beep(300,.02)}
+    if(b.vy>0&&b.y+2>=224&&b.y-2<230&&Math.abs(b.x-pd.x)<pd.w/2+2){const r=clamp((b.x-pd.x)/(pd.w/2),-1,1)*1.05,sp=Math.hypot(b.vx,b.vy);b.vx=Math.sin(r)*sp;b.vy=-Math.cos(r)*sp;b.y=222;beep(440,.04)}
+    for(const k of this.br){if(k.dead)continue;if(b.x+2>k.x&&b.x-2<k.x+k.w&&b.y+2>k.y&&b.y-2<k.y+k.h){
+      if(ox+2<=k.x||ox-2>=k.x+k.w)b.vx=-b.vx;else b.vy=-b.vy;b.x=ox;b.y=oy;k.hp--;
+      if(k.hp<=0){k.dead=1;this.score+=k.c==='G'?30:10;beep(600+k.y*4,.05);const sp=Math.hypot(b.vx,b.vy),ns=Math.min(240,sp+1.5);b.vx*=ns/sp;b.vy*=ns/sp;
+       if(Math.random()<.13)this.caps.push({x:k.x+4,y:k.y,k:'WMSL'[Math.random()<.06?3:Math.floor(Math.random()*3)]})}else beep(900,.04);break}}}}
+  const lost=this.balls.filter(b=>b.y>H+4);this.balls=this.balls.filter(b=>b.y<=H+4);
+  if(!this.balls.length){this.lives--;beep(160,.4,'sawtooth',.05,60);if(this.lives<=0){gameOver(this,'הכדור ברח מהמעבדה. צברתם '+this.score+' נקודות.');return}this.balls=[{x:pd.x,y:220,stuck:1}];pd.wide=0;this.slow=0}
+  void lost;
+  for(const c of this.caps){c.y+=60*dt;if(c.y+6>=224&&c.y<232&&Math.abs(c.x+4-pd.x)<pd.w/2+4){c.dead=1;beep(784,.08);setTimeout(()=>beep(988,.1),70);this.score+=25;
+    if(c.k==='W')pd.wide=12;else if(c.k==='S')this.slow=9;else if(c.k==='L')this.lives=Math.min(6,this.lives+1);else{const b=this.balls.find(b=>!b.stuck)||this.balls[0];if(!b.stuck)for(const a of[-.5,.5]){const sp=Math.hypot(b.vx,b.vy);this.balls.push({x:b.x,y:b.y,vx:Math.sin(a)*sp,vy:-Math.abs(Math.cos(a)*sp)})}}}}
+  this.caps=this.caps.filter(c=>!c.dead&&c.y<this.H);
+  if(this.br.every(k=>k.dead)){this.score+=200+this.lives*50;this.lvl++;beep(523,.1);setTimeout(()=>beep(659,.1),110);setTimeout(()=>beep(784,.25),220);const l=this.lives;this.load();this.lives=l;
+   overlay('הלוח נקי!','שלב '+(this.lvl+1)+' בדרך, והכדור מהיר יותר. ניקוד: '+this.score+'.','לשלב הבא',play)}},
+ draw(){const x=ctx,W=this.W,H=this.H,t=this.t;x.fillStyle='#0b1b33';x.fillRect(0,0,W,H);x.fillStyle='rgba(72,214,200,.06)';for(let i=0;i<W;i+=16)x.fillRect(i,20,1,H);for(let j=20;j<H;j+=16)x.fillRect(0,j,W,1);
+  x.fillStyle=C.red;x.fillRect(0,18,W,2);
+  for(const k of this.br){if(k.dead)continue;x.fillStyle=BCOL[k.c];x.fillRect(k.x+1,k.y,k.w-2,k.h);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(k.x+1,k.y,k.w-2,1);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(k.x+1,k.y+k.h-2,k.w-2,2);if(k.c==='G'&&k.hp<2){x.fillStyle=C.ink;x.fillRect(k.x+5,k.y+2,1,4);x.fillRect(k.x+6,k.y+4,3,1)}}
+  for(const c of this.caps){const cx=Math.round(c.x),cy=Math.round(c.y);x.fillStyle={W:C.aqua,M:C.gold,S:'#7aa6ff',L:'#ff6f91'}[c.k];x.fillRect(cx,cy,10,6);x.fillStyle=C.ink;x.font='6px Rubik,sans-serif';x.textAlign='center';x.fillText({W:'↔',M:'3',S:'~',L:'♥'}[c.k],cx+5,cy+5)}
+  const pd=this.pad,px=Math.round(pd.x-pd.w/2);x.fillStyle=C.red;x.fillRect(px,224,pd.w,6);x.fillStyle=C.cream;x.fillRect(px+3,225,pd.w-6,1);x.fillStyle=C.dred;x.fillRect(px,229,pd.w,1);x.fillStyle=C.gold;x.fillRect(px,224,2,6);x.fillRect(px+pd.w-2,224,2,6);
+  for(const b of this.balls){x.fillStyle=C.cream;x.fillRect(Math.round(b.x)-2,Math.round(b.y)-2,4,4);x.fillStyle='#fff';x.fillRect(Math.round(b.x)-1,Math.round(b.y)-2,1,1)}
+  if(this.balls.some(b=>b.stuck)&&Math.floor(t*2)%2)txt(x,'רווח או נגיעה כדי לשגר',W/2,200,9,C.cream);
+  setHud([['ניקוד',this.score],['כדורים','●'.repeat(Math.max(0,this.lives))||'0'],['שלב',this.lvl+1],['שיא',store.get('best.'+this.id,0)]]);
+ },
+ thumb(x){x.fillStyle='#0b1b33';x.fillRect(0,0,160,90);const cols=[C.red,C.gold,C.aqua,'#ff8fb1','#7aa6ff'];for(let r=0;r<5;r++)for(let i=0;i<10;i++){if((r+i)%7===3)continue;x.fillStyle=cols[r];x.fillRect(i*16+1,8+r*8,14,7)}
+  x.fillStyle=C.red;x.fillRect(64,80,34,5);x.fillStyle=C.cream;x.fillRect(84,66,4,4)}};
+{const gx=e=>{const r=cv.getBoundingClientRect();return(e.clientX-r.left)/r.width*brk.W};
+ cv.addEventListener('pointerdown',e=>{if(cur===brk&&brk.state==='play'){brk.drag=gx(e);brk.tap=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}}});
+ cv.addEventListener('pointermove',e=>{if(cur===brk&&brk.drag!=null)brk.drag=gx(e)});
+ const up=()=>{brk.drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+{const tPos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*cur.W,y:(e.clientY-r.top)/r.height*cur.H}};
+ cv.addEventListener('pointerdown',e=>{if(!cur||!cur.touch||cur.state!=='play')return;e.preventDefault();const q=tPos(e);cur.tp={x:q.x,y:q.y,sx:q.x,sy:q.y};cur.touch('down');try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+ cv.addEventListener('pointermove',e=>{if(cur&&cur.touch&&cur.tp){const q=tPos(e);cur.tp.x=q.x;cur.tp.y=q.y}});
+ const up=()=>{if(cur&&cur.touch&&cur.tp){cur.touch('up');cur.tp=null}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('contextmenu',e=>e.preventDefault())}
+
+cv.addEventListener('pointerdown',e=>{if(cur&&cur.holdTap&&cur.state==='play'){e.preventDefault();K.A=1;try{cv.setPointerCapture(e.pointerId)}catch(_){}}});
+{const up=()=>{if(cur&&cur.holdTap)K.A=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+const GAMES={bricks:brk};
+let view='game';
+let acc=0,last=0;
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||0);last=t;
+ if(cur){if(cur.state==='play'){acc+=dt;let n=0;while(acc>=1/60&&n++<5){cur.update(1/60);Object.assign(P,K);acc-=1/60}}else{acc=0;Object.assign(P,K)}cur.draw()}}
+requestAnimationFrame(frame);
+function startGame(g){cur=g;g.state='menu';cv.width=g.W;cv.height=g.H;ctx.imageSmoothingEnabled=false;$('#gTitle').textContent=g.title;$('#gKeys').textContent=g.keys;buildPad(g.pad,g.padLabel);lastHud='';fit();g.newGame();requestAnimationFrame(fit);setTimeout(fit,250)}
+document.body.classList.add('play');document.querySelector('[data-view="game"]').classList.add('on');
+startGame(GAMES.bricks);
+}
+</script>
+</body>
+</html>
